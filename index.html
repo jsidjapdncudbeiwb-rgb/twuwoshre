@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheto Aim Master 2026 | الموقع الرسمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --accent: #ffcc00;
+            --bg-dark: #050505;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-main: #ffffff;
+            --text-sec: #b3b3b3;
+            --danger: #ff4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* --- التحريكات --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        /* --- القسم الرئيسي Hero --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(circle at center, rgba(255, 204, 0, 0.05) 0%, var(--bg-dark) 85%);
+        }
+
+        .hero-content { animation: fadeInUp 1s ease-out; max-width: 800px; }
+
+        .app-icon {
+            width: 150px;
+            height: 150px;
+            border-radius: 35px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: rgba(255, 204, 0, 0.1);
+            color: var(--accent);
+            padding: 6px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .description {
+            font-size: 1.3rem;
+            color: var(--text-sec);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* --- زر التحميل الرئيسي --- */
+        .cta-btn {
+            background: var(--accent);
+            color: #000;
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 20px 60px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 204, 0, 0.4);
+        }
+
+        /* --- قسم المميزات --- */
+        .features-section { padding: 80px 5%; text-align: center; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header .line { width: 80px; height: 4px; background: var(--accent); margin: 0 auto 50px; border-radius: 2px; box-shadow: 0 0 15px var(--accent); }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--accent);
+            padding: 35px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.06); }
+        .glass-card h3 { color: var(--accent); margin-bottom: 15px; font-size: 1.6rem; }
+
+        /* --- قسم لقطات الشاشة --- */
+        .shot-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: 0.4s;
+        }
+        .shot-wrapper:hover { transform: scale(1.02); }
+        .shot-img { width: 100%; display: block; }
+
+        /* --- النوافذ المنبثقة (Modals) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 9999;
+        }
+
+        .modal-box {
+            background: #111; border: 2px solid var(--accent); padding: 40px;
+            border-radius: 25px; width: 95%; max-width: 500px; text-align: center;
+        }
+
+        .progress-container { width: 100%; background: #222; height: 15px; border-radius: 10px; margin: 25px 0; overflow: hidden; border: 1px solid #333; }
+        .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent), #fff); transition: width 0.1s; }
+
+        .verify-btns { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        .btn-verify { padding: 15px; border-radius: 12px; border: none; font-weight: 800; cursor: pointer; font-size: 1.2rem; transition: 0.2s; text-decoration: none; }
+        .btn-skip { background: var(--accent); color: #000; }
+        .btn-check { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+        
+        .error-msg { color: var(--danger); font-size: 1rem; margin-top: 15px; display: none; font-weight: 900; }
+        .shake-element { animation: shake 0.2s ease-in-out 0s 2; border-color: var(--danger) !important; color: var(--danger) !important; }
+
+        footer { text-align: center; padding: 50px; color: #555; border-top: 1px solid rgba(255,204,0,0.1); margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://i.ibb.co/5W35WhVy/1769942637686.png" alt="Cheto Logo" class="app-icon">
+            <br>
+            <div class="badge">النسخة المدفوعة • 2026 VIP</div>
+            <h1>Cheto Aim Master 2026</h1>
+            <p class="description">
+                الأداة الأولى عالمياً بتقنية الذكاء الاصطناعي لعام 2026. <br>
+                دقة تصويب 100% مع حماية نانو متطورة ضد الحظر.
+            </p>
+            <button class="cta-btn" onclick="startDownload()">
+                <span>تحميل الأداة (V4.0)</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-header">
+            <h2>مميزات نسخة 2026</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-container">
+            <div class="glass-card">
+                <h3>⚡ ذكاء اصطناعي</h3>
+                <p>تنبؤ آلي بالمسارات الصعبة والكرات الارتدادية بدقة لم يسبق لها مثيل.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🛡️ حماية 2026</h3>
+                <p>تخطي كامل لجميع أنظمة كشف الغش وتحديثات اللعبة لعام 2026.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🚀 سرعة الأداء</h3>
+                <p>خفيفة جداً على المعالج ولا تسبب أي "لاغ" أثناء اللعب الحماسي.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-header">
+            <h2>لقطات من داخل الأداة</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-container">
+            <div class="shot-wrapper">
+                <img src="https://i.ibb.co/1JntXR0j/1770059182120.png" class="shot-img" alt="Cheto Preview 1">
+            </div>
+            <div class="shot-wrapper">
+                <img src="https://i.ibb.co/k2dGdH3p/1770059134051.png" class="shot-img" alt="Cheto Preview 2">
+            </div>
+        </div>
+    </section>
+
+    <div id="loadingModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="statusText">جاري فحص الحماية 2026...</h3>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="percentText" style="color: var(--accent); font-weight: 900;">0%</p>
+        </div>
+    </div>
+
+    <div id="verifyModal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 style="color: var(--accent); font-size: 1.8rem;">التحقق الأمني مطلوب</h2>
+            <p style="margin-top: 15px; color: #ccc; line-height: 1.6;">
+                أنت على وشك تحميل الأداة. يرجى إكمال المهام في الرابط أدناه لتفعيل اشتراكك لعام 2026.
+            </p>
+            
+            <div class="verify-btns">
+                <a href="https://linkjust.com/uwujeneh" target="_blank" class="btn-verify btn-skip">1. اضغط هنا لإكمال المهام</a>
+                <button id="checkBtn" class="btn-verify btn-check" onclick="checkVerification()">2. تحقق من حالة الإكمال</button>
+            </div>
+            
+            <p id="errorMsg" class="error-msg">⚠️ خطأ: لم يتم إكمال المهام المطلوبة بعد!</p>
+        </div>
+    </div>
+
+    <script>
+        function startDownload() {
+            document.getElementById('loadingModal').style.display = 'flex';
+            let progress = 0;
+            let bar = document.getElementById('progressBar');
+            let percentText = document.getElementById('percentText');
+            let statusText = document.getElementById('statusText');
+
+            let messages = [
+                "جاري الاتصال بالسيرفر...",
+                "تشفير ملفات الحماية...",
+                "تجهيز رابط التحميل المباشر...",
+                "اكتمل التجهيز بنجاح!"
+            ];
+
+            let interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 4) + 1;
+                if (progress > 100) progress = 100;
+                
+                bar.style.width = progress + '%';
+                percentText.innerText = progress + '%';
+
+                if(progress > 20) statusText.innerText = messages[0];
+                if(progress > 50) statusText.innerText = messages[1];
+                if(progress > 80) statusText.innerText = messages[2];
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    statusText.innerText = messages[3];
+                    setTimeout(() => {
+                        document.getElementById('loadingModal').style.display = 'none';
+                        document.getElementById('verifyModal').style.display = 'flex';
+                    }, 800);
+                }
+            }, 120);
+        }
+
+        function checkVerification() {
+            let btn = document.getElementById('checkBtn');
+            let error = document.getElementById('errorMsg');
+            
+            // إضافة اهتزاز ولون أحمر
+            btn.classList.add('shake-element');
+            error.style.display = 'block';
+
+            setTimeout(() => {
+                btn.classList.remove('shake-element');
+            }, 500);
+        }
+    </script>
+
+    <footer>
+        <p>حقوق الطبع والنشر محفوظة © 2026 Cheto Aim Master Elite</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.5;">هذه الأداة مخصصة للأغراض التعليمية فقط.</p>
+    </footer>
+
+</body>
+</html>
